@@ -1,0 +1,1 @@
+{"root":"DIS_0005","nodes":[{"id":"CUS_0027","type":"customer"},{"id":"CUS_0161","type":"customer"},{"id":"DIS_0005","type":"distributor"}],"edges":[{"source":"DIS_0005","target":"CUS_0027","relation":"delivers_to","share":0.629},{"source":"DIS_0005","target":"CUS_0161","relation":"delivers_to","share":0.4792}]}

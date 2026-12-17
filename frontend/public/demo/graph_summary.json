@@ -1,0 +1,1 @@
+{"node_counts":{"supplier":200,"factory":30,"warehouse":40,"distributor":50,"customer":200},"edge_counts":{"delivers_to":297,"supplies":280,"alternative_supplier_for":199,"distributes_to":83,"ships_to":59},"weeks":52,"first_date":"2025-01-12","last_date":"2026-01-04"}

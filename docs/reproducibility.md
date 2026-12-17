@@ -84,3 +84,7 @@ uv run python scripts/e2e_check.py --frontend http://127.0.0.1:5173    # 28 chec
 
 The database password in `docker-compose.yml` is a local development placeholder (`POSTGRES_PASSWORD` can
 override it). Do not expose this setup to a network.
+
+## 6. Static online demo
+
+`uv run python scripts/export_demo.py` runs the real FastAPI app in-process (temporary SQLite database) and saves the responses the dashboard requests for the latest scoreable week to `frontend/public/demo/`. `npm run build:demo` builds the frontend with `VITE_DEMO=1`, which reads those files instead of calling `/api`. The export is deterministic for a given data set and checkpoint, apart from the simulation run timestamps. `vercel.json` sets the build for Vercel.

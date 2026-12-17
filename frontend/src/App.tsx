@@ -71,6 +71,9 @@ export default function App() {
               </span>
             )}
             <span className="rounded-md border border-accent/50 px-2 py-0.5 text-accent">Synthetic data</span>
+            {import.meta.env.VITE_DEMO === '1' && (
+              <span className="rounded-md border border-ink/20 px-2 py-0.5 text-ink-2" title="Real model outputs, precomputed for the latest week">Static demo</span>
+            )}
             <button data-tour="tour-button" onClick={() => goStep(0)} disabled={week === null}
               className="rounded-lg border border-line bg-raised px-2.5 py-1 text-ink transition-colors duration-150 hover:bg-[#1f2e4a] disabled:opacity-40">
               Guided tour

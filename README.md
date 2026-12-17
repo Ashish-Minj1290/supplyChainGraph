@@ -180,6 +180,17 @@ uv run python scripts/simulate.py --supplier SUP_0028 --week 51 --severity 1.0 -
 ```
 </details>
 
+### Online demo (static)
+
+Static hosts such as Vercel cannot run PyTorch, so the online demo is a **static build**. It contains the dashboard plus real API responses for snapshot week 51, exported from the trained model by `scripts/export_demo.py`. Every number is a real model or simulation output. Only live inference is missing: a simulation is available only for the 20 most exposed suppliers at default settings (plus SUP_0028 at 56/84 days), and other inputs show a "run locally" message.
+
+```bash
+uv run python scripts/export_demo.py      # writes frontend/public/demo/ (about 3,800 JSON files)
+cd frontend && npm run build:demo         # VITE_DEMO=1 build in frontend/dist
+```
+
+`vercel.json` at the repo root tells Vercel to run that build, so importing the GitHub repo into Vercel deploys the demo. After retraining, rerun the export and push.
+
 ## Testing
 
 | Check | Command | Result |

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterEach, test } from 'node:test'
-import { api, ApiError } from '../src/api.ts'
+import { api, ApiError, demoKey } from '../src/api.ts'
 import { TOUR } from '../src/components/tourSteps.ts'
 import { fmt, onRamp, pct, ramp } from '../src/theme.ts'
 
@@ -62,4 +62,11 @@ test('every guided-tour step points at an element that exists in the source', ()
     const anchor = new RegExp(`(data-tour|tour)=\\{?[^>\\n]*['"]${step.target}['"]`)
     assert.match(code, anchor, `tour step "${step.title}" targets data-tour="${step.target}", which no component sets`)
   }
+})
+
+test('demo file names match scripts/export_demo.py key()', () => {
+  assert.equal(demoKey('/risk?week=51&horizon=2&top=200'), 'risk_week_51_horizon_2_top_200.json')
+  assert.equal(demoKey('/sim/SUP_0028/51/1/56/84'), 'sim_SUP_0028_51_1_56_84.json')
+  for (const f of ['risk_week_51_horizon_2_top_200.json', 'sim_SUP_0028_51_1_56_84.json', 'graph_nodes_SUP_0000.json'])
+    assert.ok(readdirSync(join(import.meta.dirname, '..', 'public', 'demo')).includes(f), f)
 })

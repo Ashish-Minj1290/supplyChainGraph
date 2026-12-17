@@ -12,7 +12,25 @@ export class ApiError extends Error {
 
 const UNREACHABLE = 'Cannot reach the API. Is the FastAPI server running on port 8000?'
 
+// Static demo build (VITE_DEMO=1, e.g. on Vercel): no Python server, so read the real API responses that
+// scripts/export_demo.py saved to public/demo/. Same rule as key() there.
+const DEMO = import.meta.env?.VITE_DEMO === '1'
+export const demoKey = (path: string) => path.replace(/^\/+/, '').replace(/[^A-Za-z0-9_.-]/g, '_') + '.json'
+const NOT_IN_DEMO = 'Not included in the online demo. Run the project locally for live inference on any input.'
+
+async function demoRequest<T>(path: string, init?: RequestInit): Promise<T> {
+  if (init?.method === 'POST' && path === '/simulations') {
+    const b = JSON.parse(String(init.body))  // precomputed runs, saved under their inputs (config defaults 28/56)
+    path = `/sim/${b.supplier_id}/${b.week}/${b.severity}/${b.duration_days ?? 28}/${b.horizon_days ?? 56}`
+  }
+  const res = await fetch(`/demo/${demoKey(path)}`).catch(() => null)
+  const body = res?.ok ? await res.json().catch(() => null) : null  // a missing file may come back as HTML
+  if (body === null) throw new ApiError(404, NOT_IN_DEMO)
+  return body as T
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  if (DEMO) return demoRequest<T>(path, init)
   let res: Response
   try {
     res = await fetch(`/api${path}`, { headers: { 'Content-Type': 'application/json' }, ...init })
