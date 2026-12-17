@@ -1,0 +1,12 @@
+.git
+.venv
+data
+frontend
+brag-output
+docs
+reports
+tests
+note.md
+**/__pycache__
+artifacts/api.sqlite
+artifacts/scenarios

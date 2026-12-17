@@ -1,0 +1,13 @@
+# Render blueprint: the FastAPI + GNN backend as a Docker web service (free plan, 512 MB).
+# The Vercel frontend calls it directly; CORS_ORIGINS must list the frontend's address.
+services:
+  - type: web
+    name: supplygraph-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: CORS_ORIGINS
+        value: https://supply-chain-graph-plum.vercel.app

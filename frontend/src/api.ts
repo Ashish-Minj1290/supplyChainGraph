@@ -10,7 +10,12 @@ export class ApiError extends Error {
   }
 }
 
-const UNREACHABLE = 'Cannot reach the API. Is the FastAPI server running on port 8000?'
+// VITE_API_URL points a deployed build at the hosted backend (e.g. Render); locally /api is proxied by Vite.
+const API_URL: string | undefined = import.meta.env?.VITE_API_URL
+const BASE = API_URL ? API_URL.replace(/\/+$/, '') : '/api'
+const UNREACHABLE = API_URL
+  ? 'Cannot reach the backend. On the free hosting plan it sleeps when idle and takes about a minute to wake up: wait, then reload.'
+  : 'Cannot reach the API. Is the FastAPI server running on port 8000?'
 
 // Static demo build (VITE_DEMO=1, e.g. on Vercel): no Python server, so read the real API responses that
 // scripts/export_demo.py saved to public/demo/. Same rule as key() there.
@@ -33,7 +38,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   if (DEMO) return demoRequest<T>(path, init)
   let res: Response
   try {
-    res = await fetch(`/api${path}`, { headers: { 'Content-Type': 'application/json' }, ...init })
+    res = await fetch(`${BASE}${path}`, { headers: { 'Content-Type': 'application/json' }, ...init })
   } catch {
     throw new ApiError(0, UNREACHABLE)
   }

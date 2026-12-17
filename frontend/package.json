@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "build:demo": "tsc -b && vite build --mode demo",
+    "build:live": "tsc -b && vite build --mode live",
     "lint": "oxlint",
     "test": "node --test \"tests/*.test.ts\"",
     "preview": "vite preview"

@@ -10,6 +10,7 @@ All data is synthetic. Artifacts are loaded once at startup; no request trains o
 from __future__ import annotations
 
 import json
+import os
 import logging
 from datetime import datetime, timezone
 from contextlib import asynccontextmanager
@@ -57,7 +58,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                       {"name": "inventory", "description": "observed stock, days of cover"},
                       {"name": "simulation", "description": "deterministic what-if engine"},
                       {"name": "metrics", "description": "offline evaluation results"}])
-    app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173", *_extra_origins()],
                        allow_methods=["GET", "POST"], allow_headers=["*"])
 
     @app.exception_handler(ValueError)
@@ -373,6 +374,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 "paired_hgt_gru_vs_hgt_only": m["paired_hgt_gru_vs_hgt_only"]}
 
     return app
+
+
+def _extra_origins() -> list[str]:
+    """Deployed frontends allowed to call the API, e.g. CORS_ORIGINS=https://x.vercel.app (comma-separated)."""
+    return [o.strip().rstrip("/") for o in os.environ.get("CORS_ORIGINS", "").split(",") if o.strip()]
 
 
 app = create_app()
