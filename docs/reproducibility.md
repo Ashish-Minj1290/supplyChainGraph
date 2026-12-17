@@ -88,3 +88,7 @@ override it). Do not expose this setup to a network.
 ## 6. Static online demo
 
 `uv run python scripts/export_demo.py` runs the real FastAPI app in-process (temporary SQLite database) and saves the responses the dashboard requests for the latest scoreable week to `frontend/public/demo/`. `npm run build:demo` builds the frontend with `VITE_DEMO=1`, which reads those files instead of calling `/api`. The export is deterministic for a given data set and checkpoint, apart from the simulation run timestamps. `vercel.json` sets the build for Vercel.
+
+## 7. Hosted deployment
+
+The backend runs on Render from `render.yaml` (Docker, free plan). `docker build -t supplygraph-api .` and `docker run --memory 512m -p 8001:8000 supplygraph-api` reproduce it locally. The Vercel frontend is built with `npm run build:live` (`VITE_API_URL` in `frontend/.env.live`). `CORS_ORIGINS` on the backend must list the frontend's address.
