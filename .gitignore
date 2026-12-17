@@ -11,3 +11,6 @@ artifacts/scenarios/
 docs/viva_guide.pdf
 docs/viva_guide/
 node_modules/
+# Personal viva notes and video render workspace: kept local
+docs/viva.md
+brag-output/
