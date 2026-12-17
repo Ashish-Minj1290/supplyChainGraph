@@ -8,6 +8,14 @@ services:
     dockerfilePath: ./Dockerfile
     healthCheckPath: /health
     autoDeploy: true
+    buildFilter:            # frontend/docs-only pushes do not restart the backend
+      ignoredPaths:
+        - frontend/**
+        - docs/**
+        - reports/**
+        - README.md
+        - note.md
+        - vercel.json
     envVars:
       - key: CORS_ORIGINS
         value: https://supply-chain-graph-plum.vercel.app

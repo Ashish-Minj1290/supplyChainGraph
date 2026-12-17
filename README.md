@@ -189,7 +189,7 @@ uv run python scripts/simulate.py --supplier SUP_0028 --week 51 --severity 1.0 -
 
 - **Backend:** `render.yaml` + `Dockerfile`. The image rebuilds `data/` from seed 42 during the build (same SHA-256 as a local run, shown by `/health`) and loads the committed model. It runs in about 390 MB, under the free plan's 512 MB.
 - **Frontend:** `vercel.json` runs `npm run build:live`, which sets `VITE_API_URL` from `frontend/.env.live`. The backend allows that origin through `CORS_ORIGINS` in `render.yaml`.
-- **Free-plan limits:** the backend sleeps after 15 minutes without traffic, and the first request then takes about a minute. Simulation runs are stored in SQLite inside the container and are lost on every restart or redeploy.
+- **Free-plan limits:** the backend sleeps after 15 minutes without traffic, and the first request then takes about a minute; the dashboard keeps retrying for up to 90 s instead of failing. Pushes that change only the frontend or docs do not redeploy the backend (`buildFilter` in `render.yaml`). Simulation runs are stored in SQLite inside the container and are lost on every restart or redeploy.
 
 **Static fallback.** `scripts/export_demo.py` saves real API responses for week 51 to `frontend/public/demo/`, and `npm run build:demo` builds a dashboard that needs no backend (simulations only for precomputed inputs). To use it, set `buildCommand` in `vercel.json` to `npm run build:demo`.
 

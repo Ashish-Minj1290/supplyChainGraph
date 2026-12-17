@@ -34,8 +34,29 @@ async function demoRequest<T>(path: string, init?: RequestInit): Promise<T> {
   return body as T
 }
 
+/** Retry `fn` while the backend is unreachable (status 0/502/503/504), for up to `waitMs`. */
+export async function retryWhileWaking<T>(fn: () => Promise<T>, waitMs: number, stepMs = 5000): Promise<T> {
+  const until = Date.now() + waitMs
+  for (;;) {
+    try {
+      return await fn()
+    } catch (e) {
+      const waking = e instanceof ApiError && [0, 502, 503, 504].includes(e.status)
+      if (!waking || Date.now() + stepMs > until) throw e
+      await new Promise((r) => setTimeout(r, stepMs))
+    }
+  }
+}
+
+// A free Render instance sleeps when idle and needs ~50 s to wake: keep GETs waiting instead of failing.
+const WAKE_MS = API_URL ? 90_000 : 0
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   if (DEMO) return demoRequest<T>(path, init)
+  return init?.method ? requestOnce<T>(path, init) : retryWhileWaking(() => requestOnce<T>(path), WAKE_MS)
+}
+
+async function requestOnce<T>(path: string, init?: RequestInit): Promise<T> {
   let res: Response
   try {
     res = await fetch(`${BASE}${path}`, { headers: { 'Content-Type': 'application/json' }, ...init })

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterEach, test } from 'node:test'
-import { api, ApiError, demoKey } from '../src/api.ts'
+import { api, ApiError, demoKey, retryWhileWaking } from '../src/api.ts'
 import { TOUR } from '../src/components/tourSteps.ts'
 import { fmt, onRamp, pct, ramp } from '../src/theme.ts'
 
@@ -69,4 +69,15 @@ test('demo file names match scripts/export_demo.py key()', () => {
   assert.equal(demoKey('/sim/SUP_0028/51/1/56/84'), 'sim_SUP_0028_51_1_56_84.json')
   for (const f of ['risk_week_51_horizon_2_top_200.json', 'sim_SUP_0028_51_1_56_84.json', 'graph_nodes_SUP_0000.json'])
     assert.ok(readdirSync(join(import.meta.dirname, '..', 'public', 'demo')).includes(f), f)
+})
+
+test('a sleeping backend is retried until it answers; real errors are not retried', async () => {
+  let calls = 0
+  const wakes = () => (++calls < 3 ? Promise.reject(new ApiError(0, 'down')) : Promise.resolve('ok'))
+  assert.equal(await retryWhileWaking(wakes, 1000, 1), 'ok')
+  assert.equal(calls, 3)
+  calls = 0
+  const bad = () => { calls++; return Promise.reject(new ApiError(422, 'bad week')) }
+  await assert.rejects(retryWhileWaking(bad, 1000, 1), (e: ApiError) => e.status === 422)
+  assert.equal(calls, 1)
 })
