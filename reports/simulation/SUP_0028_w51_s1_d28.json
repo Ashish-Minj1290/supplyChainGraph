@@ -1,0 +1,175 @@
+{
+  "inputs": {
+    "supplier_id": "SUP_0028",
+    "week": 51,
+    "severity": 1.0,
+    "duration_days": 28,
+    "horizon_days": 56,
+    "kind": "complete"
+  },
+  "deterministic_simulation": {
+    "kind": "deterministic network flow simulation - assumes the disruption happens",
+    "supplier": {
+      "demand_units_per_week": 1076.0975769185634,
+      "capacity_units_per_week": 1252.2369,
+      "capacity_during_disruption_units_per_week": 0.0,
+      "supply_lost_share": 1.0,
+      "utilisation_normal": 0.8593402549617914
+    },
+    "reachable_downstream": {
+      "factory": [
+        "FAC_0027",
+        "FAC_0028"
+      ],
+      "warehouse": [
+        "WH_0009",
+        "WH_0011",
+        "WH_0013",
+        "WH_0029",
+        "WH_0039"
+      ],
+      "distributor": [
+        "DIS_0002",
+        "DIS_0003",
+        "DIS_0009",
+        "DIS_0018",
+        "DIS_0020",
+        "DIS_0029",
+        "DIS_0037",
+        "DIS_0042",
+        "DIS_0043",
+        "DIS_0045"
+      ],
+      "customer": [
+        "CUS_0001",
+        "CUS_0002",
+        "CUS_0008",
+        "CUS_0012",
+        "CUS_0013",
+        "CUS_0017",
+        "CUS_0019",
+        "CUS_0022",
+        "CUS_0023",
+        "CUS_0029",
+        "CUS_0030",
+        "CUS_0037",
+        "CUS_0038",
+        "CUS_0042",
+        "CUS_0043",
+        "CUS_0044",
+        "CUS_0045",
+        "CUS_0046",
+        "CUS_0047",
+        "CUS_0049",
+        "CUS_0051",
+        "CUS_0057",
+        "CUS_0065",
+        "CUS_0066",
+        "CUS_0071",
+        "CUS_0073",
+        "CUS_0074",
+        "CUS_0076",
+        "CUS_0077",
+        "CUS_0078",
+        "CUS_0079",
+        "CUS_0081",
+        "CUS_0086",
+        "CUS_0089",
+        "CUS_0096",
+        "CUS_0100",
+        "CUS_0103",
+        "CUS_0105",
+        "CUS_0108",
+        "CUS_0113",
+        "CUS_0115",
+        "CUS_0118",
+        "CUS_0125",
+        "CUS_0126",
+        "CUS_0127",
+        "CUS_0133",
+        "CUS_0134",
+        "CUS_0136",
+        "CUS_0138",
+        "CUS_0149",
+        "CUS_0150",
+        "CUS_0152",
+        "CUS_0153",
+        "CUS_0159",
+        "CUS_0165",
+        "CUS_0167",
+        "CUS_0168",
+        "CUS_0172",
+        "CUS_0176",
+        "CUS_0182",
+        "CUS_0195",
+        "CUS_0198",
+        "CUS_0199"
+      ]
+    },
+    "summary": {
+      "normal": {
+        "customer_unmet_units": 0.0,
+        "customer_unmet_units_reachable": 0.0,
+        "facility_unserved_units_reachable": 0.0,
+        "customers_with_unmet_demand_reachable": 0,
+        "stocked_nodes_stocking_out_reachable": 0,
+        "first_stockout_day_reachable": null,
+        "customer_service_level": 1.0
+      },
+      "disrupted": {
+        "customer_unmet_units": 0.0,
+        "customer_unmet_units_reachable": 0.0,
+        "facility_unserved_units_reachable": 0.0,
+        "customers_with_unmet_demand_reachable": 0,
+        "stocked_nodes_stocking_out_reachable": 0,
+        "first_stockout_day_reachable": null,
+        "customer_service_level": 1.0
+      },
+      "mitigated": {
+        "customer_unmet_units": 0.0,
+        "customer_unmet_units_reachable": 0.0,
+        "facility_unserved_units_reachable": 0.0,
+        "customers_with_unmet_demand_reachable": 0,
+        "stocked_nodes_stocking_out_reachable": 0,
+        "first_stockout_day_reachable": null,
+        "customer_service_level": 1.0
+      },
+      "impact_customer_unmet_units": 0.0,
+      "recovered_customer_unmet_units": 0.0,
+      "impact_facility_unserved_units_reachable": 0.0,
+      "recovered_facility_unserved_units_reachable": 0.0
+    },
+    "files": {
+      "nodes": "reports\\simulation\\SUP_0028_w51_s1_d28.nodes.csv",
+      "alternatives": "reports\\simulation\\SUP_0028_w51_s1_d28.alternatives.csv"
+    },
+    "assumptions": [
+      "demand = customer orders of the snapshot week, constant over the horizon",
+      "orders follow the fixed order shares; nobody re-routes unless alternatives are applied (mitigated)",
+      "shortages are shared pro rata among downstream partners; undelivered customer demand is lost",
+      "only supplier capacity and inventory constrain flow (no factory/warehouse capacity data)",
+      "goods in transit at the start keep arriving; transit time = edge base lead time",
+      "alternatives use only spare capacity (capacity - normal demand) and ship only during the disruption",
+      "registered alternatives not yet supplying the factory need 7 extra onboarding days",
+      "cost_index is an ASSUMED relative landed-cost index (no prices in the data), see configs/default.toml"
+    ]
+  },
+  "gnn_prediction": {
+    "available": true,
+    "model": "hgt_gru seed 0",
+    "week": 51,
+    "risk": {
+      "h1": 0.5458999872207642,
+      "h2": 0.5647000074386597,
+      "h3": 0.5414000153541565
+    },
+    "flag": {
+      "h1": 0,
+      "h2": 0,
+      "h3": 0
+    },
+    "rank_among_suppliers": 58,
+    "n_suppliers": 200,
+    "meaning": "estimated probability that the supplier STARTS a disruption within h weeks after the snapshot (learned from synthetic data; weak signal, see reports/temporal_report.md). Not calibrated: compare ranks, not values. Not an input to the deterministic simulation."
+  }
+}

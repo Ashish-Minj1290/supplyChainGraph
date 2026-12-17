@@ -1,0 +1,50 @@
+[project]
+name = "supplygraph"
+version = "0.1.0"
+description = "SupplyGraph Intelligence: GNN-based supply chain disruption prediction (B.Tech project)"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "networkx>=3.2",
+    "matplotlib>=3.8",
+    "torch>=2.4",
+    "torch-geometric>=2.6",
+    "scikit-learn>=1.5",
+    "xgboost>=2.1",
+    "fastapi>=0.168.1",
+    "uvicorn[standard]>=0.58.0",
+    "sqlalchemy>=2.1.10",
+    "psycopg[binary]>=3.3.10",
+]
+
+# CPU-only PyTorch wheels: small, deterministic, enough for a ~500-node graph
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/supplygraph"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Third-party deprecation notices we cannot fix here (note.md items 15, 26): PyG's internal torch.jit.script use,
+# and Starlette suggesting httpx2 for its TestClient. Our own warnings still show.
+filterwarnings = [
+    "ignore:.*torch.jit.script.*:FutureWarning",
+    "ignore:.*httpx2.*",
+]

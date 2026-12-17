@@ -1,0 +1,213 @@
+{
+  "model": "xgboost",
+  "feature_set": "tabular",
+  "seed": 0,
+  "feature_names": [
+    "financial_health_score",
+    "capacity_load",
+    "log_orders",
+    "fill_rate",
+    "recent_lead_time_days",
+    "lead_time_ratio",
+    "recent_on_time_rate",
+    "defect_rate",
+    "active_disruption",
+    "weeks_since_last_disruption",
+    "past_disruption_count",
+    "log_capacity",
+    "base_lead_time_days",
+    "base_defect_rate",
+    "region_North",
+    "region_South",
+    "region_East",
+    "region_West",
+    "region_Central",
+    "region_Overseas"
+  ],
+  "supplier_scaler": {
+    "columns": [
+      "financial_health_score",
+      "capacity_load",
+      "log_orders",
+      "fill_rate",
+      "recent_lead_time_days",
+      "lead_time_ratio",
+      "recent_on_time_rate",
+      "defect_rate",
+      "active_disruption",
+      "weeks_since_last_disruption",
+      "past_disruption_count",
+      "log_capacity",
+      "base_lead_time_days",
+      "base_defect_rate"
+    ],
+    "mean": [
+      0.7027205909090909,
+      0.8434030303030303,
+      4.225764942154181,
+      0.9064218333333333,
+      16.675958424242424,
+      1.3242570515090593,
+      0.728604803030303,
+      0.036225469696969693,
+      0.11484848484848485,
+      25.56,
+      1.121212121212121,
+      4.423175249448263,
+      12.59298,
+      0.018485500000000002
+    ],
+    "std": [
+      0.1746264020059098,
+      0.21520248814300097,
+      1.1773777806414063,
+      0.21028008714346477,
+      7.1506810663540215,
+      0.2765445270349832,
+      0.31432877341989895,
+      0.018478163396470373,
+      0.31883900385067726,
+      22.453852473664533,
+      1.316275179794858,
+      1.15117192801505,
+      4.657904067260295,
+      0.007079875687467966
+    ]
+  },
+  "graph_scaler": null,
+  "class_weights": {
+    "0": 0.5729166666666666,
+    "1": 3.9285714285714284
+  },
+  "scale_pos_weight": 6.857142857142857,
+  "train_rows": 6600,
+  "train_positives": 840,
+  "params": {
+    "max_depth": 3,
+    "learning_rate": 0.02,
+    "min_child_weight": 1,
+    "n_estimators": 28
+  },
+  "search": [
+    {
+      "max_depth": 2,
+      "learning_rate": 0.02,
+      "min_child_weight": 1,
+      "n_estimators": 31,
+      "val_pr_auc": 0.11728943762649457
+    },
+    {
+      "max_depth": 2,
+      "learning_rate": 0.02,
+      "min_child_weight": 10,
+      "n_estimators": 31,
+      "val_pr_auc": 0.11728943762649457
+    },
+    {
+      "max_depth": 2,
+      "learning_rate": 0.1,
+      "min_child_weight": 1,
+      "n_estimators": 8,
+      "val_pr_auc": 0.11728943762649457
+    },
+    {
+      "max_depth": 2,
+      "learning_rate": 0.1,
+      "min_child_weight": 10,
+      "n_estimators": 8,
+      "val_pr_auc": 0.11728943762649457
+    },
+    {
+      "max_depth": 3,
+      "learning_rate": 0.02,
+      "min_child_weight": 1,
+      "n_estimators": 28,
+      "val_pr_auc": 0.12124055352887741
+    },
+    {
+      "max_depth": 3,
+      "learning_rate": 0.02,
+      "min_child_weight": 10,
+      "n_estimators": 62,
+      "val_pr_auc": 0.11668139992340848
+    },
+    {
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "min_child_weight": 1,
+      "n_estimators": 8,
+      "val_pr_auc": 0.11617882681192374
+    },
+    {
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "min_child_weight": 10,
+      "n_estimators": 33,
+      "val_pr_auc": 0.1141638400248754
+    },
+    {
+      "max_depth": 4,
+      "learning_rate": 0.02,
+      "min_child_weight": 1,
+      "n_estimators": 26,
+      "val_pr_auc": 0.1160534183902811
+    },
+    {
+      "max_depth": 4,
+      "learning_rate": 0.02,
+      "min_child_weight": 10,
+      "n_estimators": 1,
+      "val_pr_auc": 0.0940358879828126
+    },
+    {
+      "max_depth": 4,
+      "learning_rate": 0.1,
+      "min_child_weight": 1,
+      "n_estimators": 22,
+      "val_pr_auc": 0.11471929537387932
+    },
+    {
+      "max_depth": 4,
+      "learning_rate": 0.1,
+      "min_child_weight": 10,
+      "n_estimators": 13,
+      "val_pr_auc": 0.11250574898888549
+    }
+  ],
+  "threshold": 0.4741342067718506,
+  "threshold_rule": "max F1 on validation",
+  "split": {
+    "train": [
+      0,
+      32
+    ],
+    "val": [
+      35,
+      40
+    ],
+    "test": [
+      43,
+      48
+    ]
+  },
+  "label_horizon_weeks": 3,
+  "data_seed": 42,
+  "raw_sha256": {
+    "suppliers.csv": "5978489a2675ad0ffaaebe03529f47836bdd1de5cbfbd4d508c78493f85e1317",
+    "factories.csv": "39b28bc12563ba70ef7026ef9080895b6be7f6be054e2c8048b5dca04a4c815e",
+    "warehouses.csv": "154a032e83f018e9d4a22eab0b8a6aff729450716ec85a8e09c6d34af042c971",
+    "distributors.csv": "82554dc79cf7e9d618244380f0e34b10a99f2b8d63a6f2ce4fa1864f7309a335",
+    "customers.csv": "2951e91b4d09969d135535b2c22f89a587fbd01df34e630093d1ed1aebda718f",
+    "edges.csv": "cf8f7ee296da4c3a31811ec0b38b6dbea55a27c2bbab1ff49fb252f909905fb7",
+    "supplier_snapshots.csv": "b89ed483136e39a19314f425c28822fb01c518452bb17808bb8c84be8174eebd",
+    "inventory_snapshots.csv": "8c7a5d2ecd82b60eccfc58ce5f48daddb453c6aba3b3041b948017dcbb0f026c",
+    "deliveries.csv": "c11beda97578945cac6547f95acf588f9c694a0af0f63ec259074c4733174457",
+    "disruption_events.csv": "a1d3c23fbb7f50163e705a3ef5c882431139b83afd5652f4e4c39c02c38757b2"
+  },
+  "versions": {
+    "python": "3.12.15",
+    "scikit-learn": "1.10.0",
+    "xgboost": "3.4.1",
+    "torch": "2.15.0+cpu"
+  }
+}

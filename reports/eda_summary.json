@@ -1,0 +1,72 @@
+{
+  "rows": {
+    "suppliers.csv": 200,
+    "factories.csv": 30,
+    "warehouses.csv": 40,
+    "distributors.csv": 50,
+    "customers.csv": 200,
+    "edges.csv": 918,
+    "supplier_snapshots.csv": 10400,
+    "inventory_snapshots.csv": 6240,
+    "deliveries.csv": 37388,
+    "disruption_events.csv": 444
+  },
+  "edges_by_relation": {
+    "delivers_to": 297,
+    "supplies": 280,
+    "alternative_supplier_for": 199,
+    "distributes_to": 83,
+    "ships_to": 59
+  },
+  "label_horizon_weeks": 3,
+  "labelled_rows": 9800,
+  "label_positive_rate": 0.1184,
+  "events_in_window": 424,
+  "events_by_cause": {
+    "financial": 197,
+    "regional_shock": 166,
+    "utilization": 51,
+    "contagion": 9,
+    "scheduled": 1
+  },
+  "suppliers_ever_disrupted": 167,
+  "supplier_weeks_disrupted_pct": 10.34,
+  "feature_mean_by_label": {
+    "0.0": {
+      "financial_health_score": 0.71,
+      "capacity_load": 0.817,
+      "fill_rate": 0.925,
+      "recent_lead_time_days": 16.336,
+      "recent_on_time_rate": 0.761,
+      "defect_rate": 0.035,
+      "weeks_since_last_disruption": 25.453,
+      "past_disruption_count": 1.396
+    },
+    "1.0": {
+      "financial_health_score": 0.644,
+      "capacity_load": 0.901,
+      "fill_rate": 0.878,
+      "recent_lead_time_days": 17.339,
+      "recent_on_time_rate": 0.681,
+      "defect_rate": 0.04,
+      "weeks_since_last_disruption": 20.365,
+      "past_disruption_count": 1.634
+    }
+  },
+  "feature_corr_with_label": {
+    "financial_health_score": -0.125,
+    "capacity_load": 0.137,
+    "fill_rate": -0.078,
+    "recent_lead_time_days": 0.046,
+    "recent_on_time_rate": -0.087,
+    "defect_rate": 0.09,
+    "weeks_since_last_disruption": -0.077,
+    "past_disruption_count": 0.05
+  },
+  "facility_stockout_weeks_pct": 0.21,
+  "median_days_of_cover_by_type": {
+    "distributor": 26.15,
+    "factory": 18.55,
+    "warehouse": 25.46
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "default": {
+    "week": 51,
+    "suppliers": 200,
+    "outage_days": 28,
+    "horizon_days": 56,
+    "suppliers_causing_facility_shortfall": 1,
+    "suppliers_causing_customer_loss": 0
+  },
+  "low_stock": {
+    "week": 51,
+    "suppliers": 200,
+    "outage_days": 28,
+    "horizon_days": 56,
+    "suppliers_causing_facility_shortfall": 24,
+    "suppliers_causing_customer_loss": 0
+  }
+}

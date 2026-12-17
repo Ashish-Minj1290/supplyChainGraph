@@ -1,0 +1,46 @@
+{
+  "region_columns": [
+    "region_North",
+    "region_South",
+    "region_East",
+    "region_West",
+    "region_Central",
+    "region_Overseas"
+  ],
+  "logreg": {
+    "with_region": {
+      "val_pr_auc": 0.11038902119835882,
+      "test_pr_auc": 0.15835921832050098
+    },
+    "without_region": {
+      "val_pr_auc": 0.11655135861577667,
+      "test_pr_auc": 0.19441115634276096
+    }
+  },
+  "xgboost": {
+    "with_region": {
+      "val_pr_auc": 0.12124055352887741,
+      "test_pr_auc": 0.16268476271175009
+    },
+    "without_region": {
+      "val_pr_auc": 0.12562152468084475,
+      "test_pr_auc": 0.17979293269694577
+    }
+  },
+  "hgt_gru": {
+    "with_region": {
+      "val_pr_auc": 0.1403748337449862,
+      "test_pr_auc": [
+        0.16207782858892672,
+        0.012406334220361656
+      ]
+    },
+    "without_region": {
+      "val_pr_auc": 0.14327969388097572,
+      "test_pr_auc": [
+        0.19275962482458664,
+        0.016034302860828246
+      ]
+    }
+  }
+}

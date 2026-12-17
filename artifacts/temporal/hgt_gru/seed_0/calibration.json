@@ -1,0 +1,23 @@
+{
+  "method": "platt",
+  "fitted_on_weeks": [
+    35,
+    40
+  ],
+  "horizons": [
+    1,
+    2,
+    3
+  ],
+  "a": [
+    4.268028259277344,
+    3.844080924987793,
+    5.630527973175049
+  ],
+  "b": [
+    -3.8349008560180664,
+    -3.479797124862671,
+    -3.386235237121582
+  ],
+  "meaning": "calibrated = sigmoid(a * logit(raw) + b), fitted on validation weeks only; ranks and alert flags unchanged"
+}

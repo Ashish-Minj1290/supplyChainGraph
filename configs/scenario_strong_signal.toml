@@ -1,0 +1,110 @@
+# Robustness scenario (note.md item 1): identical to default.toml except precursor_strength = 2.0,
+# i.e. hidden supplier stress leaks twice as strongly into the observable indicators.
+# SupplyGraph Intelligence - synthetic data configuration (Phase 1).
+# Changing any value (including seed) produces a different but fully reproducible dataset.
+
+seed = 42
+start_date = "2025-01-06"      # Monday of recorded week 0
+n_weeks = 52                   # recorded weekly snapshots (one year)
+label_horizon_weeks = 3        # label = a disruption STARTS within weeks t+1..t+H
+
+[split]
+# Inclusive week ranges. Purged: each split must start >= previous split's end + H, so no label
+# window (t+1..t+H) of an earlier split overlaps a later split. Gap weeks still serve as history.
+train_weeks = [0, 32]
+val_weeks = [35, 40]
+test_weeks = [43, 48]           # labels known up to week n_weeks-1-H = 48
+
+[hgt]
+# Phase 4 model. hidden x layers is searched with seed 0 (validation PR-AUC); the winner is retrained per seed.
+hidden = [32, 64]
+layers = [1, 2]
+heads = 2
+dropout = 0.3
+lr = 0.001
+weight_decay = 0.0001
+max_epochs = 150
+patience = 20              # epochs without validation PR-AUC improvement before stopping
+seeds = [0, 1, 2]
+
+[temporal]
+# Phase 5. Target = "a new disruption starts within h weeks" for each h (h <= label_horizon_weeks).
+horizons = [1, 2, 3]
+min_target_week = 7        # first target week for EVERY variant (= largest window - 1): same rows for all
+seeds = [0, 1, 2]
+lr = 0.001
+weight_decay = 0.0001
+max_epochs = 100
+patience = 15              # epochs without improvement of validation PR-AUC at the longest horizon
+# HGT encoder = the Phase 4 selected architecture; no new search (fair to HGT-only, avoids more val overfitting)
+encoder = { hidden = 32, layers = 1, heads = 2, dropout = 0.3 }
+
+[temporal.variants]
+hgt_only       = { window = 1, graph = true,  raw = false, gru = false }   # comparator
+hgt_gru        = { window = 4, graph = true,  raw = true,  gru = true }    # main temporal model
+hgt_raw_w1     = { window = 1, graph = true,  raw = true,  gru = false }   # ablation: no history (isolates the GRU)
+gru_no_graph   = { window = 4, graph = false, raw = true,  gru = true }    # ablation: no graph
+hgt_gru_no_raw = { window = 4, graph = true,  raw = false, gru = true }    # ablation: no raw features
+hgt_gru_w8     = { window = 8, graph = true,  raw = true,  gru = true }    # ablation: longer history
+
+[simulation]
+# Phase 6 deterministic what-if engine (no learning, no randomness). Demand = customer orders of the chosen week.
+horizon_days = 56              # days simulated after the snapshot
+duration_days = 28             # default disruption length
+onboarding_days = 7            # extra delay before a registered alternative (not yet shipping to the factory) delivers
+# Alternative ranking: score = sum(weight x component), each component in [0, 1]
+weights = { coverage = 0.4, compatibility = 0.25, lead_time = 0.2, cost = 0.15 }
+compatibility = { qualified_alternative = 1.0, existing_supplier_of_factory = 0.7 }
+# The synthetic data has no prices. Relative landed-cost index (ASSUMPTION, not data):
+#   1 + cross_region_premium x [supplier region != factory region] + holding_per_week x lead_weeks + defect rate
+cost = { cross_region_premium = 0.08, holding_per_week = 0.01 }
+
+[entities]
+suppliers = 200
+factories = 30
+warehouses = 40
+distributors = 50
+customers = 200
+regions = ["North", "South", "East", "West", "Central", "Overseas"]
+
+[edges]
+# [min, max] upstream partners chosen for each downstream node
+suppliers_per_factory = [5, 9]
+factories_per_warehouse = [1, 2]
+warehouses_per_distributor = [1, 2]
+distributors_per_customer = [1, 2]
+same_region_bias = 3.0          # partners in the same region are this many times more likely
+alternative_supplier_prob = 0.6 # chance a supplier has 1-2 registered alternatives
+
+[inventory]
+target_cover_weeks = [1.5, 3.0]  # safety stock policy per facility
+capacity_headroom = [1.1, 1.6]   # supplier capacity / expected demand
+burn_in_weeks = 8                # simulated but not recorded, removes start-up transients
+
+[disruption]
+# Weekly probability that a healthy supplier STARTS a disruption = sigmoid(logit), where
+# logit = base_logit + w_financial*(1-financial_health)
+#       + w_utilization*max(0, load - utilization_threshold)
+#       + w_regional_shock*[region in shock] + w_contagion*(share of co-suppliers disrupted last week)
+# Tuned so ~12% of supplier-weeks are disrupted. Raising base_logit/w_utilization/w_contagion much
+# further tips the network into a self-reinforcing cascade (shortage -> over-ordering -> overload).
+base_logit = -4.8
+w_financial = 2.5
+w_utilization = 3.0
+utilization_threshold = 0.85
+w_regional_shock = 2.0
+w_contagion = 1.5
+financial_noise = 0.02           # weekly std of the hidden financial-health random walk
+shock_start_prob = 0.05          # per region per week (shocks are NOT observed directly)
+shock_end_prob = 0.4
+shock_capacity_loss = 0.15
+precursor_strength = 2.0         # how strongly hidden stress leaks into observable indicators (0 = none)
+duration_weeks = [1, 4]
+severity = [0.3, 1.0]            # fraction of capacity lost while disrupted
+
+# Optional forced events for demos. Ignored if the supplier is already disrupted that week.
+[[disruption.scheduled]]
+supplier_id = "SUP_0007"
+week = 12
+duration_weeks = 3
+severity = 0.9

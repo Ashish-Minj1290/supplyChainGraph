@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Data is reproducible from configs/ + seed; regenerate with scripts/generate_data.py
+data/
+# Trained models and metrics are committed so the dashboard runs without retraining (data hash must match seed 42)
+artifacts/api.sqlite
+artifacts/scenarios/
+# Personal viva preparation guide: kept local
+docs/viva_guide.pdf
+docs/viva_guide/
+node_modules/
