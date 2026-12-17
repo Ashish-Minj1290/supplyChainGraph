@@ -182,6 +182,8 @@ uv run python scripts/simulate.py --supplier SUP_0028 --week 51 --severity 1.0 -
 
 ### Online demo (static)
 
+**Live:** https://supply-chain-graph-plum.vercel.app
+
 Static hosts such as Vercel cannot run PyTorch, so the online demo is a **static build**. It contains the dashboard plus real API responses for snapshot week 51, exported from the trained model by `scripts/export_demo.py`. Every number is a real model or simulation output. Only live inference is missing: a simulation is available only for the 20 most exposed suppliers at default settings (plus SUP_0028 at 56/84 days), and other inputs show a "run locally" message.
 
 ```bash
