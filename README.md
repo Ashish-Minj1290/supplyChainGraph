@@ -15,9 +15,20 @@
 ![Tests](https://img.shields.io/badge/tests-98_passing-0f1a2e?style=flat-square)
 ![Data](https://img.shields.io/badge/data-synthetic-ff6b1a?style=flat-square)
 
-[![Watch the 21-second demo](docs/media/supplygraph-demo-poster.jpg)](docs/media/supplygraph-demo.mp4)
+<a href="docs/media/supplygraph-demo.mp4"><img src="docs/media/supplygraph-demo.webp" alt="SupplyGraph Intelligence demo: one supplier fails, the dashboard traces, predicts and simulates the impact" width="100%"></a>
 
-<sub>▶ Click the image to watch the 21-second demo video</sub>
+<sub>21-second demo, playing silently · <a href="docs/media/supplygraph-demo.mp4">watch with sound (MP4)</a></sub>
+
+<br/>
+
+<table>
+  <tr>
+    <td align="center" width="25%"><h3>520</h3><sub>companies in a<br/>5-tier network</sub></td>
+    <td align="center" width="25%"><h3>52</h3><sub>weekly graph<br/>snapshots</sub></td>
+    <td align="center" width="25%"><h3>1-3 weeks</h3><sub>risk forecast<br/>horizons</sub></td>
+    <td align="center" width="25%"><h3>98 + 7</h3><sub>Python and<br/>frontend tests</sub></td>
+  </tr>
+</table>
 
 [Highlights](#highlights) · [Results](#results) · [How it works](#how-it-works) · [Screenshots](#screenshots) ·
 [Getting started](#getting-started) · [Testing](#testing) · [Documentation](#documentation)
@@ -218,9 +229,19 @@ rule-based simulator; a local demo setup without authentication. Details in [doc
 
 ## Tech stack
 
-Python · PyTorch · PyTorch Geometric · NetworkX · pandas · NumPy · scikit-learn · XGBoost · FastAPI · SQLAlchemy ·
-PostgreSQL · React · TypeScript · Vite · Tailwind CSS · React Flow · Recharts · pytest
+| Layer | Tools |
+|---|---|
+| Graph learning | PyTorch · PyTorch Geometric (HGTConv, HeteroData) · GRU |
+| Data and analytics | pandas · NumPy · NetworkX · scikit-learn · XGBoost |
+| Backend | FastAPI · Pydantic · SQLAlchemy · PostgreSQL 17 (Docker) · Uvicorn |
+| Frontend | React 19 · TypeScript · Vite · Tailwind CSS 4 · React Flow · Recharts |
+| Quality | pytest · node:test · oxlint · uv lockfile · project audit and end-to-end scripts |
+
+## Author
+
+**Ashish** · final-year B.Tech project · [github.com/Ashish-Minj1290](https://github.com/Ashish-Minj1290)
 
 <div align="center">
-<sub>Final-year B.Tech project by Ashish</sub>
+<br/>
+<sub>If this project helped you, consider giving it a ⭐</sub>
 </div>
